@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gali's Pairing Guide</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecdfc8;--panel:#f6eedf;--ink:#2b1b12;--muted:#6b5341;--line:#d5c19f;--cedar:#9c5a2f;--gold:#b08a2e;--ox:#6c1c1a;--oxink:#f3dfa6;--chip:#e6d6ba;--plaque:#2b1b12;--plaque-edge:transparent;
+--serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Karla","Helvetica Neue",Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b120d;--panel:#251912;--ink:#efe2cb;--muted:#b09880;--line:#3e2d20;--cedar:#d68d58;--gold:#d4ad55;--ox:#5a1714;--oxink:#f0d792;--chip:#33241a;--plaque:#2e1f16;--plaque-edge:#4a3526}}
+:root[data-theme="dark"]{--bg:#1b120d;--panel:#251912;--ink:#efe2cb;--muted:#b09880;--line:#3e2d20;--cedar:#d68d58;--gold:#d4ad55;--ox:#5a1714;--oxink:#f0d792;--chip:#33241a;--plaque:#2e1f16;--plaque-edge:#4a3526}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mast{max-width:1180px;margin:0 auto;padding:40px 24px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
+.mast h1{font:normal 700 clamp(2.2rem,5.5vw,3.6rem)/1 var(--serif);margin:0;letter-spacing:-.01em}
+.mast h1 i{font-style:normal;font-weight:700}
+.mast p{margin:0;color:var(--muted);max-width:42ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 56px;display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+.picker{background:var(--panel);border:1px solid var(--line);border-radius:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.seg button{background:none;border:0;padding:14px 10px;cursor:pointer;font-family:var(--serif);font-size:1.1rem;color:var(--muted);border-bottom:3px solid transparent}
+.seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cedar)}
+.seg small{font-family:var(--sans);font-size:.8rem;margin-left:4px}
+.search{padding:12px 14px;border-bottom:1px solid var(--line)}
+.search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.list{overflow-y:auto;padding:6px 0 12px;flex:1}
+.brand{font:italic 500 .95rem var(--serif);color:var(--cedar);padding:12px 18px 2px}
+.item{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 18px 7px 28px;cursor:pointer;border-left:3px solid transparent}
+.inv{display:inline-block;font-size:.72rem;font-weight:700;color:var(--cedar);border:1px solid var(--cedar);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.addbtn{margin:10px 14px 4px;padding:10px;border:1px dashed var(--cedar);background:none;color:var(--cedar);border-radius:4px;cursor:pointer;font-weight:700}
+.addbtn:hover{background:var(--chip)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:7px 14px;cursor:pointer;font-size:.9rem}
+.btn.primary{background:var(--ox);color:var(--oxink);border-color:var(--ox);font-weight:700}
+.btn.warn{color:var(--ox);border-color:var(--ox)}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;max-width:720px}
+.form h2{font:500 1.7rem var(--serif);margin:0 0 4px}
+.form .sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.fld label,.fld legend{display:block;font-size:.9rem;font-weight:700;margin-bottom:5px;padding:0}
+.fld select,.fld input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.fld input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+fieldset.fld{border:0;margin:18px 0 0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{font-weight:400;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:.9rem;margin:0}
+.opts input{accent-color:var(--cedar)}
+.opts label:has(input:checked){background:var(--chip);border-color:var(--cedar)}
+.lookup{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;background:var(--chip);border-radius:4px}
+.lookup p{margin:0;font-size:.9rem;color:var(--muted);flex:1;min-width:200px}
+.tnote{margin:14px 2px 0;max-width:68ch;font-size:.97rem}
+.tnote b{font-family:var(--serif);font-weight:500;font-size:1.05rem;display:block;margin-bottom:2px}
+.tnote small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.fld textarea{width:100%;min-height:74px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.xfer{border-top:1px solid var(--line);padding:12px 14px}.xfer p{margin:0 0 8px;font-size:.85rem;color:var(--muted)}.xfer #bkInfo.due{color:var(--ox);font-weight:700}.xfer .xm{margin:8px 0 0}.xfer .btn{font-size:.82rem;padding:6px 10px}
+.house{margin:0 0 4px!important;font:italic 500 1.05rem var(--serif);color:var(--cedar)}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.search input{font-size:17px;padding:12px 14px}
+.item{padding:12px 18px 12px 28px;font-size:1.05rem}
+.seg button{padding:18px 10px;font-size:1.25rem}
+.pair{padding:20px 6px}
+.filters button{padding:8px 16px;font-size:.95rem}
+.cnt{font-size:.8rem;color:var(--muted);margin:4px 0 0}.cnt.over{color:var(--ox);font-weight:700}
+.err{color:var(--ox);font-weight:700;margin:14px 0 0}
+.status{font-size:.85rem;color:var(--muted);margin:6px 16px 0}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.item:hover{background:var(--chip)}
+.item[aria-current="true"]{border-left-color:var(--ox);background:var(--chip);font-weight:700}
+.item span{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.empty{padding:18px;color:var(--muted)}
+/* the plaque */
+.plaque{background:var(--plaque);color:#efe2cb;border-radius:6px;border-bottom:3px solid var(--gold);box-shadow:inset 0 0 0 1px var(--plaque-edge);padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.pq-name{min-width:0;flex:1}
+.plaque .b{font:italic 500 1rem var(--serif);color:#d4ad55}
+.plaque .m{font:500 clamp(1.5rem,3.2vw,2.1rem)/1.15 var(--serif);margin-top:2px;overflow-wrap:anywhere;text-wrap:balance}
+.plaque .k{font-size:.88rem;color:#b8a189;text-align:right;flex:none;max-width:210px;line-height:1.45}
+.profile{display:flex;flex-wrap:wrap;gap:16px 36px;padding:20px 2px 6px;align-items:center}
+.meter{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.meter i{display:inline-block;width:22px;height:8px;border-radius:4px;background:var(--line);margin-right:3px}
+.meter i.on{background:var(--cedar)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--chip);border-radius:3px;padding:3px 9px;font-size:.85rem}
+.head2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 10px;border-top:1px solid var(--line);padding-top:20px}
+.head2 h2{font:500 1.6rem var(--serif);margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{background:none;border:1px solid var(--line);border-radius:20px;padding:4px 12px;cursor:pointer;font-size:.85rem;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters.shelf{margin:0 0 12px;align-items:center}.filters.shelf span{font-size:.85rem;color:var(--muted);margin-right:4px}
+.cofh{font:500 1.25rem var(--serif);margin:22px 0 4px;color:var(--cedar)}
+ol.pairs{list-style:none;margin:0;padding:0}
+.pair{display:grid;grid-template-columns:1fr auto;gap:4px 18px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 4px;cursor:pointer}
+.pair:hover .pn{color:var(--cedar)}
+.pn{font:500 1.2rem/1.2 var(--serif)}
+.pn em{font-style:italic}
+.pm{font-size:.85rem;color:var(--muted)}
+.why{grid-column:1/-1;font-size:.95rem;max-width:68ch}
+.score{text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.score b{display:block;font:500 .95rem var(--serif);color:var(--ink)}
+.leaf{display:inline-flex;gap:3px;margin-top:4px}
+.leaf s{width:7px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--line);text-decoration:none}
+.leaf s.on{background:var(--gold)}
+.note{color:var(--muted);font-size:.85rem;margin-top:22px;max-width:70ch}
+.hint{font-size:.85rem;color:var(--muted);margin:0 0 4px}
+@media (max-width:560px){.plaque{flex-direction:column;align-items:flex-start;padding:16px 18px}.plaque .k{text-align:left;max-width:none}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.picker{position:static;max-height:420px}.mast{padding-top:28px}}
+@media (prefers-reduced-motion:no-preference){#detail.flash .plaque{animation:lift .35s ease-out}@keyframes lift{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style></head><body>
+<header class="mast"><div><h1 id="title">Gali's <i>Pairing Guide</i></h1></div><p>Tap the cigar you're smoking or the whiskey or coffee you're drinking to see what pairs best with it, and why.</p></header>
+<main class="wrap">
+<aside class="picker">
+ <div class="seg" role="tablist"><button role="tab" id="tabC" aria-selected="true">Cigars<small id="nC"></small></button><button role="tab" id="tabS" aria-selected="false">WBS/Coffee<small id="nS"></small></button></div>
+ <div class="search"><input id="q" type="search" placeholder="Search brand, model, or flavor" aria-label="Search"></div>
+ <button class="addbtn" id="addBtn" hidden>Add a cigar</button>
+ <p class="status" id="dbStatus" hidden></p>
+ <div class="list" id="list"></div>
+  <div class="xfer" id="xfer" hidden><p><b>Staff settings.</b> Load your latest backup to update the cigars and drinks shown here.</p><p id="bkInfo">Back up the cigars and drinks you've added so you can restore them if anything is lost.</p><div class="actions"><button class="btn primary" id="expBtn">Back up my list</button><button class="btn" id="impBtn">Restore from backup</button><input type="file" id="impFile" accept=".json,application/json" hidden><button class="btn" id="closeStaff">Close</button></div><p class="xm" id="xMsg" role="status"></p></div>
+</aside>
+<section id="detail" aria-live="polite"></section>
+</main>
+<script>
+const CIGARS = [
+["Arturo Fuente","Hemingway Short Story","Cameroon","Dominican Republic",2,"cedar sweet spice cream nut"],
+["Arturo Fuente","Opus X","Rosado Sun Grown","Dominican Republic",5,"spice leather cedar pepper fruit"],
+["Arturo Fuente","Don Carlos No. 3","Cameroon","Dominican Republic",3,"cedar leather nut sweet"],
+["Padrón","1964 Anniversary Maduro","Maduro","Nicaragua",4,"cocoa coffee earth sweet"],
+["Padrón","1926 Serie No. 9 Maduro","Maduro","Nicaragua",5,"cocoa coffee earth pepper leather"],
+["Padrón","2000 Natural","Habano","Nicaragua",3,"cocoa coffee earth nut"],
+["Oliva","Serie V Melanio","Ecuador Sumatra","Nicaragua",4,"cedar nut cocoa spice"],
+["Oliva","Serie G","Cameroon","Nicaragua",3,"cedar cream nut sweet"],
+["Oliva","Serie V Maduro","Mexican San Andrés","Nicaragua",4,"cocoa coffee pepper earth"],
+["My Father","Le Bijou 1922","Habano Oscuro","Nicaragua",5,"pepper cocoa earth leather"],
+["My Father","The Judge","Ecuador Sumatra","Nicaragua",4,"cedar pepper sweet spice"],
+["Liga Privada","No. 9","Connecticut Broadleaf","Nicaragua",5,"coffee cocoa earth leather"],
+["Liga Privada","T52","Stalk-Cut Habano","Nicaragua",4,"earth leather pepper cedar"],
+["Drew Estate","Undercrown Maduro","Mexican San Andrés","Nicaragua",4,"cocoa coffee earth sweet"],
+["Drew Estate","Acid Kuba Kuba","Sumatra (infused)","Nicaragua",2,"sweet floral spice"],
+["Ashton","Classic","Connecticut Shade","Dominican Republic",1,"cream cedar nut"],
+["Ashton","VSG","Ecuador Sun Grown","Dominican Republic",4,"leather spice earth cedar"],
+["Davidoff","Grand Cru","Ecuador Connecticut","Dominican Republic",2,"cream cedar floral nut"],
+["Davidoff","Winston Churchill The Late Hour","Ecuador Habano","Dominican Republic",4,"cocoa leather spice sweet"],
+["Rocky Patel","Vintage 1990","Broadleaf Maduro","Honduras",3,"cocoa coffee sweet earth"],
+["Rocky Patel","Decade","Ecuador Sumatra","Nicaragua",4,"cedar spice nut pepper"],
+["Montecristo","White Series","Connecticut Shade","Dominican Republic",1,"cream nut sweet"],
+["Montecristo","Classic No. 2","Connecticut Shade","Dominican Republic",3,"cedar cocoa coffee nut"],
+["Romeo y Julieta","1875","Indonesian Shade","Dominican Republic",2,"cedar nut cream"],
+["Perdomo","10th Anniversary Champagne","Connecticut","Nicaragua",2,"cream nut honey cedar"],
+["Perdomo","10th Anniversary Maduro","Maduro","Nicaragua",4,"cocoa coffee sweet earth"],
+["Tatuaje","Havana VI","Ecuador Habano","Nicaragua",4,"pepper leather earth cedar"],
+["E.P. Carrillo","Pledge","Connecticut Broadleaf","Dominican Republic",4,"cocoa coffee spice earth"],
+["AJ Fernandez","New World","Habano Oscuro","Nicaragua",4,"pepper earth leather sweet"],
+["La Flor Dominicana","Double Ligero","Ecuador Sumatra","Dominican Republic",5,"pepper earth leather coffee"],
+["Plasencia","Alma Fuerte","Nicaraguan Habano","Nicaragua",5,"pepper leather cedar sweet"],
+["CAO","Flathead","Connecticut Broadleaf","Nicaragua",4,"cocoa earth leather sweet"],
+["Macanudo","Café","Connecticut Shade","Dominican Republic",1,"cream nut sweet cedar"],
+["Alec Bradley","Prensado","Honduran Corojo","Honduras",4,"pepper earth cocoa cedar"],
+["Joya de Nicaragua","Antaño 1970","Nicaraguan Habano","Nicaragua",5,"pepper earth leather spice"],
+["H. Upmann","Vintage Cameroon","Cameroon","Dominican Republic",2,"cedar spice sweet nut",1],
+["Hoyo de Monterrey","Excalibur","Connecticut Shade","Honduras",3,"cedar nut sweet cream"],
+["Aging Room","Quattro Nicaragua","Nicaraguan Habano","Dominican Republic",3,"cedar fruit spice cream"],
+["Drew Estate","Deadwood Sweet Jane","Maduro","Nicaragua",3,"sweet coffee cedar cocoa",1],
+["Drew Estate","Deadwood Fat Bottom Betty","Maduro","Nicaragua",4,"sweet cedar leather pepper coffee",1],
+["Drew Estate","Deadwood Crazy Alice","Maduro","Nicaragua",4,"cocoa coffee earth fruit sweet",1],
+["Macanudo","Inspirado White","Ecuador Connecticut","Honduras",2,"cream spice cedar nut",1],
+["Macanudo","Inspirado Orange","Honduran","Honduras",3,"cream spice nut pepper leather",1],
+["Macanudo","Inspirado Red","Ecuadorian Habano","Nicaragua",4,"fruit pepper leather cedar",1],
+["Macanudo","Inspirado Black","Brazilian Maduro","Dominican Republic",4,"cocoa coffee earth sweet",1],
+["My Father","Blue","Connecticut Broadleaf Rosado","Honduras",4,"leather pepper cedar sweet fruit",1],
+["My Father","No. 1","Habano Rosado","Nicaragua",5,"pepper spice cedar leather",1],
+["My Father","La Opulencia","Mexican Rosado Oscuro","Nicaragua",4,"earth cocoa coffee cedar sweet",1],
+["My Father","La Lealtad","Ecuador Rosado Oscuro","Honduras",4,"pepper cedar cocoa spice",1],
+["Rocky Patel","Number 6","Honduran Corojo Maduro","Honduras",3,"coffee earth sweet cream",1],
+["Rocky Patel","15th Anniversary","Ecuador Habano","Nicaragua",4,"cocoa coffee spice nut sweet",1],
+["Rocky Patel","30th Anniversary","Mexican San Andrés","Nicaragua",4,"sweet nut cocoa cedar",1],
+["Rocky Patel","60th Anniversary (Sixty)","Mexican San Andrés Maduro","Nicaragua",4,"cedar earth cocoa spice",1],
+["CAO","BX3","Brazilian Mata Fina","Nicaragua",4,"coffee cocoa spice sweet",1],
+["CAO","Italia","Honduran Habano","Honduras",4,"earth sweet spice cream",1],
+["Plasencia","Alma del Cielo","Nicaraguan (Jalapa)","Nicaragua",3,"sweet honey nut cedar spice",1],
+["Plasencia","Alma del Campo","Nicaraguan Habano","Nicaragua",4,"coffee nut cream spice",1],
+["Plasencia","Alma del Fuego","Nicaraguan Sun Grown (Jalapa)","Nicaragua",5,"spice fruit nut earth coffee",1],
+["Perdomo","70","Sun Grown","Nicaragua",4,"cocoa coffee cedar sweet",1],
+["Espinosa","Murciélago","Mexican San Andrés Capa Negra","Nicaragua",4,"cocoa spice coffee earth pepper",1],
+["Espinosa","Comfortably Numb","Ecuador Habano","Nicaragua",3,"coffee cedar nut earth spice",1],
+["Foundation","The Tabernacle","Connecticut Broadleaf","Nicaragua",4,"cocoa nut coffee spice sweet",1],
+["Foundation","The Wise Man","Nicaraguan Corojo '99","Nicaragua",3,"nut sweet cream leather pepper",1],
+["Oliva","Serie O","Nicaraguan Habano","Nicaragua",3,"cedar nut cocoa spice",1],
+["Liga Privada","Papas Fritas","Mexican San Andrés","Nicaragua",4,"cocoa earth coffee sweet",1]
+];
+const SPIRITS = [
+["Buffalo Trace","Kentucky Straight","Bourbon","Kentucky",90,2,"caramel vanilla spice fruit","m"],
+["Eagle Rare","10 Year","Bourbon","Kentucky",90,3,"oak caramel honey leather nut","m"],
+["Blanton's","Original Single Barrel","Bourbon","Kentucky",93,3,"caramel citrus honey spice","t"],
+["Weller","Special Reserve","Bourbon","Kentucky (wheated)",90,2,"honey caramel vanilla sweet","m"],
+["Weller","12 Year","Bourbon","Kentucky (wheated)",90,3,"caramel vanilla oak fruit","t"],
+["Maker's Mark","Original","Bourbon","Kentucky (wheated)",90,2,"caramel vanilla sweet fruit","m"],
+["Maker's Mark","46","Bourbon","Kentucky (wheated)",94,3,"vanilla caramel spice oak","m"],
+["Woodford Reserve","Distiller's Select","Bourbon","Kentucky",90.4,3,"dried-fruit vanilla cocoa spice","m"],
+["Woodford Reserve","Double Oaked","Bourbon","Kentucky",90.4,4,"caramel toast cocoa vanilla oak","m"],
+["Four Roses","Single Barrel","Bourbon","Kentucky",100,3,"fruit spice floral pepper","m"],
+["Wild Turkey","101","Bourbon","Kentucky",101,4,"spice vanilla caramel pepper oak","v"],
+["Knob Creek","9 Year","Bourbon","Kentucky",100,4,"nut oak caramel toast","m"],
+["Booker's","Small Batch","Bourbon","Kentucky",125,5,"nut oak caramel leather vanilla","t"],
+["Elijah Craig","Small Batch","Bourbon","Kentucky",94,3,"toast caramel spice oak nut","m"],
+["Elijah Craig","Barrel Proof","Bourbon","Kentucky",125,5,"oak caramel cocoa spice","t"],
+["Old Forester","1920 Prohibition Style","Bourbon","Kentucky",115,4,"cocoa caramel dried-fruit spice","m"],
+["Angel's Envy","Port Finish","Bourbon","Kentucky",86.6,3,"fruit dried-fruit vanilla cocoa sweet","m"],
+["Russell's Reserve","10 Year","Bourbon","Kentucky",90,3,"vanilla caramel spice oak","m"],
+["Stagg","Barrel Proof","Bourbon","Kentucky",130,5,"cocoa caramel cinnamon dried-fruit","t"],
+["Old Rip Van Winkle","Pappy 15 Year","Bourbon","Kentucky (wheated)",107,5,"caramel leather oak dried-fruit","t"],
+["Jefferson's","Ocean Aged at Sea","Bourbon","Kentucky",90,3,"brine caramel dried-fruit","t"],
+["Jack Daniel's","Single Barrel Select","Tennessee Whiskey","Tennessee",94,3,"caramel vanilla fruit oak","m"],
+["Sazerac","Rye","Rye","Kentucky",90,2,"spice citrus pepper cinnamon","m"],
+["WhistlePig","10 Year Rye","Rye","Vermont",100,4,"spice pepper citrus caramel oak","t"],
+["Michter's","US*1 Rye","Rye","Kentucky",84.8,3,"spice citrus caramel pepper","m"],
+["Rittenhouse","Bottled in Bond Rye","Rye","Kentucky",100,3,"spice cocoa cinnamon","v"],
+["High West","Rendezvous Rye","Rye","Utah",92,3,"spice cinnamon honey fruit","m"],
+["The Glenlivet","12 Year","Scotch","Speyside",80,1,"fruit floral honey cream citrus","m"],
+["Glenfiddich","15 Year Solera","Scotch","Speyside",80,2,"honey fruit dried-fruit oak sherry","m"],
+["The Macallan","12 Year Sherry Oak","Scotch","Speyside",86,3,"sherry dried-fruit spice oak","t"],
+["The Macallan","18 Year Sherry Oak","Scotch","Speyside",86,4,"sherry dried-fruit cocoa oak spice","t"],
+["Glenmorangie","The Original 10","Scotch","Highland",80,1,"citrus floral vanilla honey","m"],
+["Glenmorangie","Lasanta 12","Scotch","Highland",86,3,"sherry dried-fruit cocoa spice","m"],
+["The Balvenie","DoubleWood 12","Scotch","Speyside",86,2,"honey vanilla sherry nut cinnamon","t"],
+["The Balvenie","Caribbean Cask 14","Scotch","Speyside",86,2,"sweet vanilla fruit caramel","t"],
+["Aberlour","A'bunadh","Scotch","Speyside",120,5,"sherry dried-fruit cocoa spice","t"],
+["GlenDronach","15 Year Revival","Scotch","Highland",92,4,"sherry dried-fruit cocoa nut","t"],
+["The Dalmore","12 Year","Scotch","Highland",80,3,"cocoa citrus sherry dried-fruit","t"],
+["Glenfarclas","105","Scotch","Speyside",120,5,"sherry dried-fruit spice cocoa","t"],
+["Oban","14 Year","Scotch","Highland (coastal)",86,3,"brine honey smoke citrus fruit","t"],
+["Highland Park","12 Year","Scotch","Islands",86,3,"honey smoke floral peat","m"],
+["Talisker","10 Year","Scotch","Islands",91.6,4,"peat pepper brine smoke","t"],
+["Springbank","10 Year","Scotch","Campbeltown",92,4,"brine peat fruit oak smoke","t"],
+["Bowmore","12 Year","Scotch","Islay",80,3,"smoke honey citrus peat","m"],
+["Lagavulin","16 Year","Scotch","Islay",86,5,"peat smoke sherry leather dried-fruit","t"],
+["Laphroaig","10 Year","Scotch","Islay",86,5,"peat smoke brine earth vanilla","m"],
+["Ardbeg","Uigeadail","Scotch","Islay",108.4,5,"peat smoke sherry cocoa dried-fruit","t"],
+["Johnnie Walker","Black Label","Scotch","Blended",80,3,"smoke caramel dried-fruit vanilla","m"],
+["Johnnie Walker","Blue Label","Scotch","Blended",80,3,"honey smoke dried-fruit oak","t"],
+["Redbreast","12 Year","Irish Whiskey","Ireland",80,3,"sherry dried-fruit spice cream fruit","t"],
+["Jameson","Black Barrel","Irish Whiskey","Ireland",80,2,"toast vanilla nut caramel","m"],
+["Hibiki","Japanese Harmony","Japanese Whisky","Japan",86,1,"honey floral citrus","t"],
+["Evan Williams","Black Label","Bourbon","Kentucky",86,2,"caramel vanilla oak sweet","v"],
+["Evan Williams","Bottled-in-Bond","Bourbon","Kentucky",100,3,"caramel vanilla spice oak","v"],
+["Jim Beam","Original","Bourbon","Kentucky",80,1,"vanilla caramel oak sweet","v"],
+["Jim Beam","Black Extra-Aged","Bourbon","Kentucky",86,2,"caramel oak vanilla fruit","v"],
+["Old Grand-Dad","Bonded","Bourbon","Kentucky",100,3,"spice pepper caramel nut","v"],
+["Old Grand-Dad","114","Bourbon","Kentucky",114,4,"spice cinnamon caramel oak","v"],
+["Wild Turkey","81","Bourbon","Kentucky",81,2,"vanilla caramel spice","v"],
+["Old Forester","86 Proof","Bourbon","Kentucky",86,2,"caramel vanilla fruit","v"],
+["Old Forester","100 Proof Signature","Bourbon","Kentucky",100,3,"spice caramel vanilla oak","v"],
+["Four Roses","Bourbon","Bourbon","Kentucky",80,1,"fruit floral honey spice","v"],
+["Four Roses","Small Batch","Bourbon","Kentucky",90,2,"fruit spice caramel floral","m"],
+["Larceny","Small Batch","Bourbon","Kentucky (wheated)",92,2,"caramel honey toast vanilla","v"],
+["Heaven Hill","Bottled-in-Bond 7 Year","Bourbon","Kentucky",100,3,"caramel cinnamon oak nut","m"],
+["1792","Small Batch","Bourbon","Kentucky",93.7,3,"spice caramel vanilla pepper","m"],
+["Very Old Barton","100 Proof","Bourbon","Kentucky",100,2,"caramel spice nut","v"],
+["Ezra Brooks","99","Bourbon","Kentucky",99,3,"caramel vanilla spice sweet","v"],
+["Rebel","100","Bourbon","Kentucky (wheated)",100,3,"caramel honey vanilla sweet","v"],
+["Benchmark","Old No. 8","Bourbon","Kentucky",80,1,"caramel vanilla sweet","v"],
+["Bulleit","Bourbon","Bourbon","Kentucky",90,2,"spice pepper oak caramel vanilla","m"],
+["Basil Hayden","Kentucky Straight","Bourbon","Kentucky",80,1,"spice pepper honey citrus","m"],
+["Jack Daniel's","Old No. 7","Tennessee Whiskey","Tennessee",80,2,"caramel vanilla fruit oak","v"],
+["Jack Daniel's","Gentleman Jack","Tennessee Whiskey","Tennessee",80,1,"caramel vanilla honey sweet","m"],
+["George Dickel","No. 12","Tennessee Whiskey","Tennessee",90,2,"caramel vanilla nut fruit","v"],
+["Old Overholt","Straight Rye","Rye","Kentucky",86,2,"spice pepper citrus","v"],
+["Jim Beam","Rye","Rye","Kentucky",90,2,"spice pepper cinnamon caramel","v"],
+["Bulleit","Rye","Rye","Indiana",90,2,"spice pepper citrus oak","m"],
+["Wild Turkey","Rye 101","Rye","Kentucky",101,3,"spice pepper cinnamon caramel","m"],
+["Crown Royal","Deluxe","Canadian Whisky","Canada",80,1,"vanilla caramel fruit sweet","m"],
+["Crown Royal","Northern Harvest Rye","Canadian Whisky","Canada",90,2,"spice honey vanilla","m"],
+["Canadian Club","1858 Original","Canadian Whisky","Canada",80,1,"vanilla caramel oak sweet","v"],
+["Seagram's","7 Crown","American Whiskey","Blended",80,1,"sweet vanilla fruit","v"],
+["Jameson","Original","Irish Whiskey","Ireland",80,1,"vanilla fruit honey toast","v"],
+["Tullamore D.E.W.","Original","Irish Whiskey","Ireland",80,1,"fruit vanilla honey spice","v"],
+["Bushmills","Original","Irish Whiskey","Ireland",80,1,"honey fruit vanilla","v"],
+["Proper No. Twelve","Irish Whiskey","Irish Whiskey","Ireland",80,1,"honey vanilla caramel","v"],
+["Dewar's","White Label","Scotch","Blended",80,1,"honey vanilla fruit","v"],
+["Johnnie Walker","Red Label","Scotch","Blended",80,2,"smoke spice fruit honey","v"],
+["The Famous Grouse","Blended","Scotch","Blended",80,1,"honey fruit sherry oak","v"],
+["Monkey Shoulder","Blended Malt","Scotch","Blended malt",86,2,"vanilla honey fruit spice","m"],
+["Chivas Regal","12 Year","Scotch","Blended",80,2,"honey fruit vanilla nut","m"],
+["Glenfiddich","12 Year","Scotch","Speyside",80,1,"fruit citrus oak honey","m"],
+["Suntory","Toki","Japanese Whisky","Japan",86,1,"citrus honey floral","m"],
+["Coffee","Espresso","Coffee","Double shot, hot",0,4,"coffee cocoa caramel toast",""],
+["Coffee","Cuban Coffee (Cafecito)","Coffee","Sweetened espresso",0,5,"coffee caramel sweet cocoa",""],
+["Coffee","Americano","Coffee","Espresso and hot water",0,3,"coffee toast cocoa",""],
+["Coffee","Dark Roast","Coffee","Brewed, black",0,3,"coffee smoke cocoa toast",""],
+["Coffee","Medium Roast","Coffee","Brewed, black",0,2,"coffee nut caramel citrus",""],
+["Coffee","Café con Leche","Coffee","Espresso with steamed milk",0,2,"coffee cream sweet caramel",""],
+["Coffee","Cappuccino","Coffee","Espresso, milk, and foam",0,2,"coffee cream cocoa",""],
+["Coffee","Latte","Coffee","Espresso with lots of milk",0,1,"coffee cream vanilla sweet",""],
+["Coffee","Mocha","Coffee","Espresso, chocolate, and milk",0,3,"coffee cocoa cream sweet",""],
+["Coffee","Cold Brew","Coffee","Served over ice",0,3,"coffee cocoa nut",""],
+["Coffee","Hazelnut Coffee","Coffee","Flavored, with cream",0,2,"coffee nut sweet cream",""],
+["Coffee","Irish Coffee","Coffee","Coffee, Irish whiskey, and cream",0,3,"coffee cream sweet honey",""]
+];
+const COMP = [["cocoa","coffee"],["cream","coffee"],["sweet","coffee"],["nut","coffee"],["earth","coffee"],["leather","coffee"],["cedar","coffee"],["cocoa","caramel"],["cocoa","sherry"],["cocoa","dried-fruit"],["cocoa","vanilla"],["cocoa","citrus"],
+["coffee","caramel"],["coffee","vanilla"],["coffee","sherry"],["coffee","dried-fruit"],["coffee","toast"],
+["cream","vanilla"],["cream","honey"],["cream","fruit"],["cream","citrus"],
+["nut","caramel"],["nut","sherry"],["nut","toast"],["nut","honey"],
+["cedar","oak"],["cedar","vanilla"],["cedar","spice"],["cedar","honey"],["cedar","citrus"],
+["leather","oak"],["leather","smoke"],["leather","dried-fruit"],["leather","sherry"],
+["earth","peat"],["earth","smoke"],["earth","oak"],["earth","brine"],
+["pepper","spice"],["pepper","cinnamon"],["pepper","peat"],["pepper","caramel"],
+["spice","cinnamon"],["spice","oak"],["spice","dried-fruit"],
+["sweet","smoke"],["sweet","brine"],["sweet","pepper"],["sweet","spice"],
+["floral","honey"],["floral","citrus"],["fruit","cedar"],["fruit","sherry"],["honey","toast"]];
+const COMPSET = new Set(COMP.map(([a,b])=>a+"|"+b));
+const slug=(b,m)=>(b+"-"+m).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const cig = CIGARS.map((r,i)=>({id:"c"+i,key:slug(r[0],r[1]),kind:"cigar",brand:r[0],model:r[1],wrapper:r[2],origin:r[3],body:r[4],tags:r[5].split(" ")}));
+const spi = SPIRITS.map((r,i)=>({id:"s"+i,key:slug(r[0],r[1]),kind:"spirit",brand:r[0],model:r[1],cat:r[2],region:r[3],proof:r[4],body:r[5],tags:r[6].split(" "),tier:r[2]==="Coffee"?"":(r[7]||"m")}));
+function score(c,s){
+  const d=s.body-c.body; let sc=10-Math.abs(d)*3.2; const echo=[],contrast=[];
+  for(const t of c.tags) if(s.tags.includes(t)){sc+=2;echo.push(t);}
+  for(const ct of c.tags) for(const st of s.tags) if(COMPSET.has(ct+"|"+st)){sc+=1.5;contrast.push([ct,st]);}
+  if(s.proof>=115&&c.body<=2) sc-=2.5;
+  return {sc,d,echo,contrast};
+}
+const NOTES=["Light and creamy, with cedar and a touch of sweet spice. A short, refined smoke with a gentle nutty finish.", "Rich and intense, with pepper and baking spice over leather and cedar. A hint of dried fruit on the finish.", "Balanced and elegant, with cedar and leather over a lightly sweet, nutty core.", "Dark and polished, with cocoa and espresso over a sweet, earthy core. The finish stays smooth and long.", "Deep and powerful, with dark cocoa, coffee, and earth, plus pepper and leather on a long finish.", "Medium and easygoing, with cocoa, coffee, and earth rounded out by roasted nuts.", "Rich and smooth, with cedar and roasted nuts over dark cocoa and a steady, gentle spice.", "Mild and approachable, with cedar, cream, and a light nutty sweetness.", "Bold and dark, with cocoa and coffee up front and pepper and earth underneath.", "Big and peppery, settling into dark cocoa, earth, and leather. A heavy hitter best after a meal.", "Full and lively, with cedar and pepper balanced by a natural sweetness and baking spice.", "Dense and dark, with coffee and cocoa over earth and leather. Thick smoke and a long finish.", "Earthy and robust, with leather and pepper and a dry cedar backbone.", "Rich and smooth, with cocoa and coffee, earthy depth, and a touch of sweetness.", "Sweet and aromatic, with floral notes and a light spice. A mellow, fragrant smoke.", "Soft and creamy, with light cedar and roasted nuts. An easy, mellow smoke that suits an afternoon.", "Full and complex, with leather, earth, and cedar lifted by warm spice.", "Refined and mild, with cream, cedar, and nuts plus a delicate floral note.", "Rich and polished, with cocoa and leather, warm spice, and a quiet sweetness.", "Smooth and sweet, with cocoa and coffee over an earthy core.", "Medium-full, with cedar and roasted nuts over baking spice and a peppery edge.", "Very mild and creamy, with light nuttiness and a soft sweetness.", "Medium and balanced, with cedar, cocoa, and coffee and a light nutty finish.", "Mild to medium, with cedar and roasted nuts wrapped in a creamy smoothness.", "Creamy and mild, with nuts, honey, and a light cedar finish.", "Dark and sweet, with cocoa and coffee over a rich, earthy base.", "Bold and savory, with pepper and leather over earth and cedar.", "Rich and dark, with cocoa and coffee, earthy depth, and warm spice.", "Full and peppery, with earth and leather balanced by a natural sweetness.", "Very full and peppery, with earth, leather, and dark coffee. For experienced smokers.", "Powerful and peppery, with leather and cedar and a sweet undertone.", "Rich and earthy, with cocoa and leather and a pleasant sweetness.", "Very mild and smooth, with cream, nuts, and a soft cedar sweetness.", "Full and peppery, with earth and cocoa over a cedar backbone.", "Strong and spicy, with pepper, earth, and leather from start to finish.", "Mild to medium, with cedar and spice over a sweet, nutty base.", "Medium and mellow, with cedar and nuts and a creamy sweetness.", "Medium and bright, with cedar and fruit, gentle spice, and a creamy finish.", "Sweet and smooth maduro with coffee, cedar, and chocolate.", "A sweet core with wood, leather, black pepper, and dark roast coffee.", "A wild ride of chocolate, dark roast coffee, earth, and dried fruit.", "Mellow and creamy with cedar, baked bread, almonds, and a hint of spice.", "Creamy and buttery with almonds, subtle spice, black pepper, and a leathery core.", "Dark fruit and black pepper with leather and a hint of cedar.", "Rich and dark, with cocoa and coffee over an earthy, slightly sweet core.", "Leather, cayenne, and wood with cocoa, natural sweetness, and dried fruit.", "Full and spicy, with pepper and baking spice over cedar and leather.", "Box-pressed and layered, with earth, cocoa, coffee, cedar, and natural sweetness.", "Medium-full, with pepper and cedar and a layer of cocoa and spice.", "Rocky's sweetest cigar: coffee, earth, and vanilla on a smooth maduro.", "Cocoa, espresso bean, and spice with nuts, oak, and a long sweet finish.", "Box-pressed with caramel, almonds, and cocoa powder over a touch of cedar.", "Dark and box-pressed, with wood and earth over a rich Nicaraguan core.", "Triple Brazilian blend with espresso, chocolate, cinnamon, and molasses.", "Bold, earthy, and sweet, with spice and a creamy, fruity edge.", "Creamy marzipan and honey with nougat, cedar, orange zest, and a touch of ginger.", "Very creamy and balanced, with coffee, nuts, and a touch of spice.", "Spice with tangerine and roasted cashews over earth, oak, and espresso.", "Medium-full, with cocoa and coffee over cedar and a sweet finish.", "Box-pressed and rich, with cocoa and sweet spice over coffee, earth, and pepper.", "Coffee, sweet wood, and nuts over earth with smooth spice.", "Creamy maduro with chocolate, nuts, espresso, and sweet spice.", "Cashew, caramel, and toasted bread with leather, molasses, and a cayenne kick.", "Medium and balanced, with cedar, nuts, cocoa, and gentle spice.", "Rich and earthy, with cocoa and coffee and a sweet finish."];
+cig.forEach((c,i)=>{if(NOTES[i])c.notes=NOTES[i];});
+const LABEL={"dried-fruit":"dried fruit",cream:"cream",sweet:"natural sweetness",brine:"sea salt",peat:"peat",earth:"earth",nut:"nuttiness",spice:"baking spice",pepper:"pepper",cocoa:"cocoa",coffee:"coffee",cedar:"cedar",leather:"leather",floral:"floral notes",fruit:"fruit",honey:"honey",caramel:"caramel",vanilla:"vanilla",oak:"oak",toast:"toasted grain",cinnamon:"cinnamon",citrus:"citrus",sherry:"sherry cask",smoke:"smoke"};
+const TAGNAME={"dried-fruit":"dried fruit",brine:"sea salt",sweet:"sweet",toast:"toast"};
+const tn=t=>TAGNAME[t]||t, L=t=>LABEL[t]||t;
+const BODY=["","Mild","Mild to medium","Medium","Medium to full","Full"];
+const C_FLAVORS=["cedar","leather","earth","pepper","spice","cocoa","coffee","cream","nut","sweet","floral","fruit","honey"];
+const S_FLAVORS=["coffee","caramel","vanilla","honey","sweet","spice","pepper","cinnamon","fruit","dried-fruit","citrus","floral","sherry","oak","toast","nut","cocoa","cream","leather","smoke","peat","brine"];
+const SHELF={v:"Value",m:"Mid-shelf",t:"Top shelf"};
+const CATS=["Bourbon","Rye","Scotch","Tennessee Whiskey","American Whiskey","Irish Whiskey","Japanese Whisky","Canadian Whisky","Other Whiskey","Coffee"];
+const isCof=s=>s.cat==="Coffee";
+const shelfTxt=s=>isCof(s)?"":SHELF[s.tier]||"";
+const drinkMeta=s=>isCof(s)?"Coffee, "+s.region.charAt(0).toLowerCase()+s.region.slice(1):s.cat+", "+s.proof+" proof, "+shelfTxt(s).toLowerCase();
+const K={
+  cigar:{coll:"cigars",noun:"cigar",nouns:"cigars",arr:cig,base:cig.slice(),flavors:C_FLAVORS},
+  spirit:{coll:"spirits",noun:"drink",nouns:"drinks",arr:spi,base:spi.slice(),flavors:S_FLAVORS}
+};
+const custom={cigar:[],spirit:[]};
+let STORE=null,sample=null;
+const byId={};
+function reindex(){for(const k in byId)delete byId[k];[...cig,...spi].forEach(x=>byId[x.id]=x);}
+reindex();
+let shelf="any", mode="cigar", sel=cig[3].id, filt="All", view="pair", editId=null, formKind="cigar", armDel=false, pendingSel=null;
+const DEFAULT_SEL=sel;
+const $=s=>document.querySelector(s);
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function counts(){$("#nC").textContent=cig.length;$("#nS").textContent=spi.length;}counts();
+function rating(sc){return sc>=22?5:sc>=19.5?4:sc>=16.5?3:sc>=13?2:1}
+const WORD=["","A stretch","Fair","Good","Strong","Excellent"];
+const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function bodyLine(c,s){
+  const d=s.body-c.body;
+  if(isCof(s)){
+    if(d===0)return "Evenly matched in body, so neither the cup nor the smoke takes over.";
+    if(Math.abs(d)===1)return d>0?"The coffee runs a step bolder than the smoke; small sips keep it balanced.":"The cigar runs a step fuller than the coffee, which lets the cup refresh your palate.";
+    return d>0?"The coffee is much bolder than the cigar and can crowd the smoke.":"The cigar is much fuller than this coffee and may flatten it. Try a stronger brew.";
+  }
+  if(d===0)return "Evenly matched in body, so neither one drowns out the other.";
+  if(Math.abs(d)===1)return d>0?"The whiskey runs a step heavier than the smoke; slow sips keep it balanced.":"The cigar runs a step fuller than the pour, which lets the whiskey act as a palate refresher.";
+  return d>0?"The whiskey is noticeably bigger than the cigar, so it can crowd the smoke. Add a splash of water.":"The cigar is much fuller than the whiskey and may flatten it. Save it for the first third.";
+}
+function why(c,s,r,fromCigar){
+  const bits=[];
+  if(r.contrast.length){const [ct,st]=r.contrast[0];const v=isCof(s)?"cup":"glass";bits.push(fromCigar?`The ${L(st)} in the ${v} plays off the cigar's ${L(ct)}.`:`The cigar's ${L(ct)} plays off the ${L(st)} in the ${v}.`);}
+  if(r.echo.length){const e=r.echo.slice(0,2).map(L);bits.push(`Both carry ${e.join(" and ")}, so those notes build on each other.`);}
+  else if(r.contrast.length>1){const [ct,st]=r.contrast[1];bits.push(`There's also ${L(st)} against ${L(ct)}.`);}
+  bits.push(bodyLine(c,s));
+  if(!isCof(s)&&s.proof>=110)bits.push(`At ${s.proof} proof, a few drops of water open it up.`);
+  return bits.join(" ");
+}
+const metaShort=x=>x.kind==="cigar"?x.wrapper+" wrapper, "+BODY[x.body].toLowerCase():drinkMeta(x);
+function renderList(){
+  const q=$("#q").value.trim().toLowerCase();
+  const src=mode==="cigar"?cig:spi;
+  const hits=src.filter(x=>!q||(x.brand+" "+x.model+" "+x.tags.map(tn).join(" ")+" "+(x.cat||x.wrapper)+" "+(x.region||x.origin||"")+" "+(x.tier?SHELF[x.tier]+(x.tier!=="t"?" budget affordable cheap":""):"")+(x.cat?" "+x.cat:"")).toLowerCase().includes(q));
+  const box=$("#list");box.innerHTML="";
+  if(!hits.length){box.innerHTML=`<p class="empty">Nothing matches "${esc(q)}". Try a brand name or a flavor like cocoa or peat.</p>`;return;}
+  const groups={};hits.forEach(x=>(groups[x.brand]=groups[x.brand]||[]).push(x));
+  Object.keys(groups).sort((a,b)=>a.localeCompare(b)).forEach(b=>{
+    const h=document.createElement("div");h.className="brand";h.textContent=b;box.appendChild(h);
+    groups[b].forEach(x=>{const btn=document.createElement("button");btn.className="item";btn.setAttribute("aria-current",x.id===sel&&view==="pair"?"true":"false");
+      btn.innerHTML=`${esc(x.model)}<span>${esc(metaShort(x))}</span>`;
+      btn.onclick=()=>{select(x.id);if(innerWidth<=820)$("#detail").scrollIntoView({behavior:smooth()});};box.appendChild(btn);});
+  });
+}
+function setMode(m){mode=m;$("#tabC").setAttribute("aria-selected",m==="cigar");$("#tabS").setAttribute("aria-selected",m!=="cigar");
+  const ab=$("#addBtn");if(ab)ab.textContent=m==="cigar"?"Add a cigar":"Add a drink";renderList();}
+function select(id){sel=id;view="pair";armDel=false;const x=byId[id];if(x.kind!==mode){$("#q").value="";setMode(x.kind);}filt="All";renderList();renderDetail();}
+function renderDetail(){
+  if(view==="form")return renderForm();
+  if(view==="print")return renderPrint();
+  if(!byId[sel])sel=cig[0].id;
+  const x=byId[sel],isC=x.kind==="cigar",d=$("#detail");
+  let ranked=isC?spi.map(s=>({o:s,...score(x,s)})):cig.map(c=>({o:c,...score(c,x)}));
+  ranked.sort((a,b)=>b.sc-a.sc);
+  let cats=["All","Bourbon","Rye","Scotch","Other","Coffee"];
+  const catOf=s=>isCof(s)?"Coffee":["Bourbon","Rye","Scotch"].includes(s.cat)?s.cat:"Other";
+  let cof=[];
+  if(isC){cof=ranked.filter(r=>isCof(r.o));ranked=filt==="Coffee"?cof:ranked.filter(r=>!isCof(r.o));
+    if(filt!=="All"&&filt!=="Coffee")ranked=ranked.filter(r=>catOf(r.o)===filt);
+    if(shelf!=="any"&&filt!=="Coffee")ranked=ranked.filter(r=>shelf==="v"?r.o.tier==="v":r.o.tier!=="t");
+    cof=filt==="Coffee"?[]:cof.filter(r=>rating(r.sc)>=3).slice(0,2);}
+  if(!isC){cats=["All","Mild","Medium","Full"];if(filt!=="All")ranked=ranked.filter(r=>filt==="Mild"?r.o.body<=2:filt==="Medium"?r.o.body===3:r.o.body>=4);}
+  const top=ranked.slice(0,6);
+  const noun=K[x.kind].noun;
+  d.innerHTML=`
+  <div class="plaque"><div class="pq-name"><div class="b">${esc(x.brand)}</div><div class="m">${esc(x.model)}</div></div><div class="k">${isC?`${esc(x.wrapper)} wrapper<br>${esc(x.origin)}`:isCof(x)?`Coffee<br>${esc(x.region)}`:`${esc(x.cat)}, ${esc(x.region)}<br>${x.proof} proof, ${shelfTxt(x).toLowerCase()}`}</div></div>
+  <div class="profile"><div class="meter">Body <span>${[1,2,3,4,5].map(i=>`<i class="${i<=x.body?"on":""}"></i>`).join("")}</span> ${BODY[x.body]}</div>
+  <div class="tags">${x.tags.map(t=>`<span class="tag">${tn(t)}</span>`).join("")}</div></div>
+  ${x.notes?`<div class="tnote"><b>Tasting notes</b>${esc(x.notes)}${x.auto&&STORE&&STORE.canEdit?"<small>Filled in automatically. Edit if it doesn't match your experience.</small>":""}</div>`:""}
+  ${(STORE&&STORE.canEdit)||(isC&&PRINT_OUT)?`<div class="actions">${isC&&PRINT_OUT?`<button class="btn" id="prC">Print card</button>`:""}${STORE&&STORE.canEdit?`<button class="btn" id="editC">Edit details</button>${x.edited?`<button class="btn warn" id="delC">${armDel?"Click again to restore":"Restore original details"}</button>`:x.custom?`<button class="btn warn" id="delC">${armDel?"Click again to remove":"Remove "+noun}</button>`:""}`:""}</div>`:""}
+  <div class="head2"><h2>${isC?"Pour with it":"Light up with"}</h2><div class="filters">${cats.map(c=>`<button aria-pressed="${c===filt}" data-f="${c}">${c}</button>`).join("")}</div></div>
+  ${isC&&filt!=="Coffee"?`<div class="filters shelf" role="group" aria-label="Price range"><span>Price range</span>${[["any","Any shelf"],["m","Value and mid-shelf"],["v","Value only"]].map(([k,l])=>`<button aria-pressed="${k===shelf}" data-s="${k}">${l}</button>`).join("")}</div>`:""}
+  <p class="hint">${HINT}</p>
+  <ol class="pairs">${top.map(pairLi).join("")||`<li class="empty">No matches in this group. Choose All to see every option.</li>`}</ol>
+  ${cof.length?`<h3 class="cofh">Or with coffee</h3><ol class="pairs">${cof.map(pairLi).join("")}</ol>`:""}
+  <p class="note">Pairings are ranked by how closely body and strength line up, then by shared and complementary flavors. Palates vary, so treat the list as a starting point and trust your own.</p>`;
+  function pairLi(r){const o=r.o,c=isC?x:o,s=isC?o:x,rt=rating(r.sc);
+   return `<li><button class="pair" data-id="${o.id}"><div><div class="pn">${esc(o.brand)} <em>${esc(o.model)}</em></div><div class="pm">${esc(isC?drinkMeta(o):o.wrapper+" wrapper, "+BODY[o.body].toLowerCase())}</div></div>
+   <div class="score"><b>${WORD[rt]}</b><span class="leaf" aria-label="${rt} of 5">${[1,2,3,4,5].map(i=>`<s class="${i<=rt?"on":""}"></s>`).join("")}</span></div>
+   <div class="why">${why(c,s,r,isC)}</div></button></li>`}
+  const pc=d.querySelector("#prC");if(pc)pc.onclick=()=>openPrint([x.id]);
+  const ec=d.querySelector("#editC");if(ec)ec.onclick=()=>{view="form";editId=x.id;formKind=x.kind;renderDetail();};
+  const dc=d.querySelector("#delC");if(dc)dc.onclick=()=>{if(!armDel){armDel=true;renderDetail();return;}armDel=false;removeCustom(x);};
+  d.querySelectorAll(".filters button[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderDetail();});
+  d.querySelectorAll(".filters button[data-s]").forEach(b=>b.onclick=()=>{shelf=b.dataset.s;renderDetail();});
+  d.querySelectorAll(".pair").forEach(b=>b.onclick=()=>{select(b.dataset.id);window.scrollTo({top:d.offsetTop-12,behavior:smooth()});});
+  d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");
+}
+$("#tabC").onclick=()=>setMode("cigar");$("#tabS").onclick=()=>setMode("spirit");
+$("#q").oninput=renderList;
+
+/* ---------- custom entries ---------- */
+function clampNum(v,lo,hi,def){v=+v;return isFinite(v)&&v>0?Math.min(hi,Math.max(lo,v)):def;}
+function sanitize(kind,v){
+  if(!v||typeof v!=="object")return null;
+  const brand=String(v.brand||"").trim().slice(0,60),model=String(v.model||"").trim().slice(0,80);
+  const tags=(Array.isArray(v.tags)?v.tags:[]).map(String).filter(t=>K[kind].flavors.includes(t)).slice(0,5);
+  if(!brand||!model||!tags.length)return null;
+  const o={brand,model,body:Math.round(clampNum(v.body,1,5,3)),tags,notes:String(v.notes||"").slice(0,600),auto:!!v.auto,updated:+v.updated||Date.now()};
+  if(kind==="cigar"){o.wrapper=String(v.wrapper||"Unlisted").slice(0,60);o.origin=String(v.origin||"Unlisted").slice(0,60);}
+  else{o.cat=CATS.includes(v.cat)?v.cat:"Other Whiskey";o.region=String(v.region||"Unlisted").slice(0,60);if(o.cat==="Coffee"){o.proof=0;o.tier="";}else{o.proof=Math.round(clampNum(v.proof,60,180,90)*10)/10;o.tier=["v","m","t"].includes(v.tier)?v.tier:"m";}}
+  if(typeof v.of==="string"&&v.of)o.of=v.of.slice(0,140);
+  return o;
+}
+function toItem(kind,docId,v){
+  const s=sanitize(kind,v);if(!s)return null;
+  return Object.assign({id:(kind==="cigar"?"u-":"v-")+docId,docId,key:slug(s.brand,s.model),kind,custom:true},s);
+}
+function applyDocs(kind,docs){
+  custom[kind]=docs.map(([id,v])=>toItem(kind,id,v)).filter(Boolean);
+  if(pendingSel){const m=custom[kind].find(c=>c.key===pendingSel);if(m){sel=m.id;pendingSel=null;}}
+  rebuild();refreshBackupInfo();
+}
+function rebuild(){
+  for(const kind of ["cigar","spirit"]){const k=K[kind];k.arr.length=0;const ov={};custom[kind].forEach(x=>{const ok=x.of||x.key;if(k.base.some(c=>c.key===ok)){ov[ok]=x;if(!x.of)x.of=ok;}});
+    k.base.forEach(x=>{const o=ov[x.key];if(o){o.edited=true;o.orig=x.id;k.arr.push(o);}else k.arr.push(x);});
+    custom[kind].filter(x=>!x.of||!k.base.some(b=>b.key===x.of)).sort((a,b)=>(a.brand+a.model).localeCompare(b.brand+b.model)).forEach(x=>k.arr.push(x));}
+  reindex();counts();renderList();if(view==="pair")renderDetail();
+}
+function renderForm(){
+  const e=editId?byId[editId]:null,kind=e?e.kind:formKind,k=K[kind],isC=kind==="cigar",d=$("#detail");
+  const brands=[...new Set(k.arr.map(c=>c.brand))].sort();
+  const v=f=>esc(e?e[f]:"");
+  d.innerHTML=`<form class="form" id="cf" novalidate>
+   <h2>${e?"Edit "+k.noun:"Add a "+k.noun}</h2>
+   <p class="sub">${e?(e.custom?"Changes save as soon as you press Save.":"Your changes replace the built-in details. You can restore the originals any time."):isC?"New cigars start pairing with whiskeys as soon as you save.":"New drinks start pairing with cigars as soon as you save."}</p>
+   <div class="grid">
+    <div class="fld"><label for="fB" id="lB">${isC?"Brand":"Brand or distillery"}</label><input type="text" id="fB" list="brandList" value="${v("brand")}" autocomplete="off"><datalist id="brandList">${brands.map(b=>`<option value="${esc(b)}">`).join("")}</datalist></div>
+    <div class="fld"><label for="fM" id="lM">${isC?"Line or model":"Expression"}</label><input type="text" id="fM" placeholder="${isC?"e.g. Serie V Melanio":"e.g. 12 Year, Single Barrel"}" value="${v("model")}"></div>
+    ${isC?`<div class="fld"><label for="fW">Wrapper</label><input type="text" id="fW" placeholder="e.g. Ecuador Habano" value="${v("wrapper")}"></div>
+    <div class="fld"><label for="fO">Country</label><input type="text" id="fO" placeholder="e.g. Nicaragua" value="${v("origin")}"></div>`
+    :`<div class="fld"><label for="fC">Type</label><select id="fC">${CATS.map(c=>`<option ${e&&e.cat===c?"selected":""}>${c}</option>`).join("")}</select></div>
+    <div class="fld"><label for="fR" id="lR">Region or state</label><input type="text" id="fR" placeholder="e.g. Kentucky, Islay" value="${v("region")}"></div>
+    <div class="fld" id="wS"><label for="fS">Price range</label><select id="fS">${Object.entries(SHELF).map(([k,l])=>`<option value="${k}" ${(e?e.tier:"m")===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="fld" id="wP"><label for="fP">Proof</label><input type="number" id="fP" inputmode="decimal" min="60" max="180" step="0.1" placeholder="e.g. 90" value="${e?e.proof:""}"></div>`}
+   </div>
+   <div class="lookup" id="lkBox" ${sample?"":"hidden"}><button class="btn primary" type="button" id="lkBtn">Fill in details for me</button><p id="lkMsg">Enter the ${isC?"brand and line":"brand and expression"}, then fill in the rest automatically. Review before saving.</p></div>
+   <fieldset class="fld"><legend>Body</legend><div class="opts">${[1,2,3,4,5].map(i=>`<label><input type="radio" name="body" value="${i}" ${e&&e.body===i?"checked":""}>${BODY[i]}</label>`).join("")}</div></fieldset>
+   <fieldset class="fld"><legend>Flavor notes (pick 2 to 5)</legend><div class="opts">${k.flavors.map(t=>`<label><input type="checkbox" name="tag" value="${t}" ${e&&e.tags.includes(t)?"checked":""}>${tn(t)}</label>`).join("")}</div></fieldset>
+   <div class="fld" style="margin-top:18px"><label for="fN">Tasting notes (optional)</label><textarea id="fN" maxlength="110" placeholder="One short sentence on how it ${isC?"smokes":"drinks"}">${esc(e&&e.notes?e.notes:"")}</textarea><p class="cnt" id="fNc"></p></div>
+   <p class="err" id="fErr" role="alert" hidden></p>
+   <div class="actions" style="margin-top:20px"><button class="btn primary" type="submit" id="fSave">${e?"Save changes":"Add "+k.noun}</button><button class="btn" type="button" id="fCancel">Cancel</button></div>
+  </form>`;
+  const fc=$("#fC");const tog=()=>{if(!fc)return;const cf=fc.value==="Coffee";$("#wS").hidden=cf;$("#wP").hidden=cf;
+    $("#lB").textContent=cf?"Brand or coffee shop":"Brand or distillery";$("#lM").textContent=cf?"Drink or roast":"Expression";$("#lR").textContent=cf?"How it's served":"Region or state";
+    $("#fM").placeholder=cf?"e.g. Espresso, Dark Roast":"e.g. 12 Year, Single Barrel";$("#fR").placeholder=cf?"e.g. Hot, black":"e.g. Kentucky, Islay";};
+  if(fc){fc.onchange=tog;tog();}
+  const nC=()=>{const n=$("#fN").value.length,el=$("#fNc");el.textContent=n>110?`${n} of 110 characters. Shorten it so it fits on the printed card.`:`${n} of 110 characters`;el.className="cnt"+(n>110?" over":"");};
+  $("#fN").addEventListener("input",nC);nC();
+  const lk=$("#lkBtn");if(lk)lk.onclick=()=>lookup(d,kind);
+  $("#fCancel").onclick=()=>{view="pair";editId=null;renderList();renderDetail();};
+  $("#cf").onsubmit=async ev=>{
+    ev.preventDefault();const err=$("#fErr");err.hidden=true;const fail=m=>{err.textContent=m;err.hidden=false;};
+    const brand=$("#fB").value.trim(),model=$("#fM").value.trim();
+    const b=d.querySelector('input[name=body]:checked'),tags=[...d.querySelectorAll('input[name=tag]:checked')].map(i=>i.value);
+    if(!brand||!model)return fail(isC?"Enter a brand and a line or model.":"Enter a brand and an expression.");
+    let extra={};
+    if(isC)extra={wrapper:$("#fW").value.trim()||"Unlisted",origin:$("#fO").value.trim()||"Unlisted"};
+    else if($("#fC").value==="Coffee")extra={cat:"Coffee",region:$("#fR").value.trim()||"Coffee",proof:0,tier:""};
+    else{const p=+$("#fP").value;if(!p||p<60||p>180)return fail("Enter the proof, between 60 and 180. It's printed on the label.");
+      extra={cat:$("#fC").value,region:$("#fR").value.trim()||"Unlisted",proof:p,tier:$("#fS").value};}
+    if(!b)return fail("Choose a body level.");
+    if(tags.length<2||tags.length>5)return fail("Pick between 2 and 5 flavor notes.");
+    const key=slug(brand,model);
+    if(k.arr.some(c=>c.key===key&&c.id!==editId))return fail(`${brand} ${model} is already in the guide. Select it from the list instead.`);
+    const notes=$("#fN").value.trim();
+    if(notes.length>110)return fail("Shorten the tasting notes to 110 characters or fewer so they fit on the printed card.");
+    const data=sanitize(kind,Object.assign({brand,model,body:+b.value,tags,notes,auto:!!d.dataset.auto&&notes===d.dataset.auto,updated:Date.now()},extra));
+    const ofKey=e?(e.of||(!e.custom?e.key:"")):"";
+    if(ofKey)data.of=ofKey;
+    const docId=ofKey||key;
+    $("#fSave").disabled=true;pendingSel=key;
+    try{
+      if(e&&e.custom&&!e.of&&e.docId!==key)await STORE.del(k.coll,e.docId);
+      await STORE.put(k.coll,docId,data);
+      view="pair";editId=null;{const m=custom[kind].find(c=>c.key===key);if(m){sel=m.id;pendingSel=null;}}
+      if(mode!==kind)setMode(kind);renderList();renderDetail();
+    }catch(x){$("#fSave").disabled=false;fail(`The ${k.noun} didn't save. Check your connection and try again.`);}
+  };
+}
+async function removeCustom(x){if(x.of){try{await STORE.del(K[x.kind].coll,x.docId);const b=K[x.kind].base.find(c=>c.key===x.of);if(b)sel=b.id;renderList();renderDetail();}catch(e){alert("The original details weren't restored. Try again.");}return;}try{await STORE.del(K[x.kind].coll,x.docId);sel=cig[0].id;if(mode!=="cigar")setMode("cigar");renderDetail();}catch(e){alert(`The ${K[x.kind].noun} wasn't removed. Try again.`);}}
+const ab=$("#addBtn");if(ab)ab.onclick=()=>{view="form";editId=null;formKind=mode;renderList();renderDetail();if(innerWidth<=820)$("#detail").scrollIntoView();};
+
+/* ---------- lookup (online only) ---------- */
+let lkCtl=null;
+async function lookup(d,kind){
+  const isC=kind==="cigar",brand=$("#fB").value.trim(),model=$("#fM").value.trim(),msg=$("#lkMsg"),btn=$("#lkBtn");
+  if(!brand||!model){msg.textContent=isC?"Enter the brand and the line or model first.":"Enter the brand and the expression first.";return;}
+  btn.disabled=true;msg.textContent=`Looking up ${brand} ${model}…`;
+  if(lkCtl)lkCtl.abort();lkCtl=new AbortController();
+  const flav=K[kind].flavors.join(", ");
+  const prompt=isC?`You are a cigar expert filling in a shop's inventory record. Cigar: brand "${brand}", line/model "${model}".
+If you are not confident this specific cigar exists and you know its profile, set "known" to false and leave other fields empty. Do not guess.
+Otherwise describe the standard/most common version of it.
+Reply with ONLY a JSON object, no other text:
+{"known": true|false, "brand": "corrected brand spelling", "model": "corrected line name", "wrapper": "wrapper leaf, short", "origin": "country of manufacture", "body": 1-5 (1 mild, 3 medium, 5 full), "tags": [2 to 5 of exactly these words: ${flav}], "notes": "one short, plain sentence under 90 characters describing how it smokes, no marketing language"}`
+  :`You are a whiskey expert filling in a cigar lounge's bar record. Whiskey: brand/distillery "${brand}", expression "${model}".
+If you are not confident this specific bottling exists and you know its profile, set "known" to false and leave other fields empty. Do not guess.
+Otherwise describe the standard current release. Body means weight and intensity on the palate, factoring in proof.
+Reply with ONLY a JSON object, no other text:
+{"known": true|false, "brand": "corrected brand spelling", "model": "corrected expression name", "cat": one of ${JSON.stringify(CATS.filter(c=>c!=="Coffee"))}, "region": "state for American whiskey, region for Scotch (e.g. Islay, Speyside), country otherwise", "proof": number (US proof; if it varies by batch give a typical value), "tier": "v" if a typical US shelf price is under about $30, "m" for about $30 to $60, "t" above $60, "body": 1-5 (1 light, 3 medium, 5 very full), "tags": [2 to 5 of exactly these words: ${flav}], "notes": "one short, plain sentence under 90 characters describing how it drinks, no marketing language"}`;
+  try{
+    const r=await sample.json(prompt,{modelTier:"default",signal:lkCtl.signal});
+    if(!r||r.known===false){msg.textContent=`Couldn't find reliable details for ${brand} ${model}. It may be new or a limited release, so fill in the fields yourself.`;btn.disabled=false;return;}
+    if(r.brand)$("#fB").value=String(r.brand).slice(0,60);
+    if(r.model)$("#fM").value=String(r.model).slice(0,80);
+    if(isC){if(r.wrapper)$("#fW").value=String(r.wrapper).slice(0,60);if(r.origin)$("#fO").value=String(r.origin).slice(0,60);}
+    else{if(CATS.includes(r.cat))$("#fC").value=r.cat;if(r.region)$("#fR").value=String(r.region).slice(0,60);if(+r.proof>=60&&+r.proof<=180)$("#fP").value=+r.proof;if(["v","m","t"].includes(r.tier))$("#fS").value=r.tier;}
+    if(+r.body){const rb=d.querySelector(`input[name=body][value="${Math.min(5,Math.max(1,Math.round(+r.body)))}"]`);if(rb)rb.checked=true;}
+    const tags=(Array.isArray(r.tags)?r.tags:[]).map(String).filter(t=>K[kind].flavors.includes(t)).slice(0,5);
+    if(tags.length)d.querySelectorAll("input[name=tag]").forEach(i=>i.checked=tags.includes(i.value));
+    if(r.notes){let n=String(r.notes).trim();if(n.length>110){const cut=n.slice(0,110),p=cut.lastIndexOf(". ");n=p>40?cut.slice(0,p+1):cut.replace(/[,;:]?\s+\S*$/,"")+".";}$("#fN").value=n;d.dataset.auto=n;$("#fN").dispatchEvent(new Event("input"));}
+    msg.textContent=`Details filled in from Claude's general knowledge of this ${K[kind].noun}, not a live web search. Check them${isC?" against the box or your own tasting":", especially the proof and price range, against the bottle"}, then save.`;
+  }catch(e){
+    if(e&&e.code==="cancelled")return;
+    msg.textContent=e&&e.code==="not_granted"?"Automatic lookup isn't allowed for your account. You can still fill in the fields yourself.":e&&e.code==="rate_limited"?"Too many lookups in a short time. Wait a minute and try again.":"The lookup didn't finish. Try again, or fill in the fields yourself.";
+  }
+  btn.disabled=false;
+}
+
+/* ---------- backup ---------- */
+function fmtDate(t){return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});}
+function bkStamp(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
+function rawOf(kind){const o={};custom[kind].forEach(c=>{const s=sanitize(kind,c);if(s)o[c.key]=s;});return o;}
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
+function addedPhrase(nc,ns){return [nc?plural(nc,"cigar","cigars"):"",ns?plural(ns,"drink","drinks"):""].filter(Boolean).join(" and ");}
+function refreshBackupInfo(){
+  const el=$("#bkInfo");if(!el||!STORE)return;const last=STORE.getLast();
+  const nc=custom.cigar.length,ns=custom.spirit.length;
+  if(!nc&&!ns){el.className="";el.textContent="Cigars and drinks you add can be backed up here so you can restore them if anything is lost.";return;}
+  if(!last){el.className="due";el.textContent=`You've added ${addedPhrase(nc,ns)} and have no backup yet.`;return;}
+  const sc=custom.cigar.filter(c=>(c.updated||0)>last).length,ss=custom.spirit.filter(c=>(c.updated||0)>last).length;
+  el.className=sc||ss?"due":"";
+  el.textContent=`Last backup ${fmtDate(last)}. `+(sc||ss?`${addedPhrase(sc,ss)} added or changed since then.`:"Your list is fully backed up.");
+}
+function wireBackup(){
+  const msg=$("#xMsg");
+  $("#expBtn").onclick=async()=>{
+    const cigars=rawOf("cigar"),spirits=rawOf("spirit"),nc=Object.keys(cigars).length,ns=Object.keys(spirits).length;
+    if(!nc&&!ns){msg.textContent="You haven't added any cigars or drinks yet, so there's nothing to back up.";return;}
+    const now=Date.now();
+    try{await STORE.saveFile(`my-pairing-list-backup-${bkStamp()}.json`,JSON.stringify({pairingHumidor:2,savedAt:now,cigars,spirits},null,1));
+      await STORE.setLast(now);msg.textContent=`Backed up ${addedPhrase(nc,ns)}. Keep the file somewhere safe, like your USB drive or email.`;refreshBackupInfo();}
+    catch(e){msg.textContent=e&&e.code==="declined"?"Backup canceled. Nothing was saved.":"The backup didn't save. Try again.";}
+  };
+  $("#impBtn").onclick=()=>$("#impFile").click();
+  $("#impFile").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;
+    let j;try{j=JSON.parse(await f.text());if(!j||typeof j!=="object"||(!j.cigars&&!j.spirits))throw 0;}
+    catch(e){msg.textContent="That file isn't a backup from this guide. Choose a my-pairing-list-backup or my-cigars-backup file.";return;}
+    const pick=(kind,src)=>Object.values(src&&typeof src==="object"?src:{}).map(v=>sanitize(kind,v)).filter(Boolean);
+    const gc=pick("cigar",j.cigars),gs=pick("spirit",j.spirits);
+    if(!gc.length&&!gs.length){msg.textContent="That backup has no cigars or drinks in it.";return;}
+    msg.textContent="Restoring…";
+    try{await STORE.putMany("cigars",gc);await STORE.putMany("spirits",gs);
+      msg.textContent=`Restored ${addedPhrase(gc.length,gs.length)}. Entries with the same name were updated; nothing else was removed.`;}
+    catch(e){msg.textContent="The restore didn't finish. Try again.";}
+  };
+  refreshBackupInfo();
+}
+/* ---------- printable cards ---------- */
+const LOUNGE="Gali's Cigar Lounge";
+const CARD_CSS=`
+@page{size:letter;margin:.25in .5in}
+.sheet{width:7.5in;height:10.5in;box-sizing:border-box;padding:.25in;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.sheet .kgrid{display:grid;grid-template-columns:3.5in 3.5in;grid-auto-rows:calc(2in + var(--rg,0in));align-content:start;transform:translate(var(--dx,0in),var(--dy,0in))}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.pc{width:3.5in;height:2in;box-sizing:border-box;position:relative;overflow:hidden;background:#fbf7ef;color:#2b1b12;font-family:"Karla","Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cut .pc{outline:.5pt dashed #bba88a;outline-offset:-.25pt}
+.pc.test{background:#fff;outline:.75pt solid #000;outline-offset:-.375pt;display:flex;flex-direction:column;justify-content:center;align-items:center;font:9pt Arial,sans-serif;color:#000;text-align:center}
+.pc.test .kst{position:absolute;top:0;left:0;right:0;margin-top:4pt;background:none;border:.75pt dashed #6c1c1a;height:7.5pt}
+.pc.test:before,.pc.test:after{content:"";position:absolute;background:#000}
+.pc.test:before{left:50%;top:40%;bottom:40%;width:.5pt}.pc.test:after{top:50%;left:45%;right:45%;height:.5pt}
+.pc .kst{margin-top:4pt;height:6pt;background:#6c1c1a;border-bottom:1.5pt solid #b08a2e}
+.pc .kin{padding:4pt 11pt 0}
+.pc .ktp{display:flex;justify-content:space-between;align-items:flex-start;gap:6pt}
+.pc .ktl{min-width:0;flex:1}
+.pc .kbr{font:italic 500 7.5pt Georgia,"Bodoni Moda",serif;color:#9c5a2f;margin:0;white-space:nowrap}
+.pc .kmd{font:500 11.5pt/1.1 Georgia,"Bodoni Moda",serif;margin:1pt 0 0;white-space:nowrap}
+.pc .kwr{text-align:right;font-size:6.3pt;color:#6b5341;line-height:1.3;margin:1pt 0 0;max-width:1.3in}
+.pc .krw{display:flex;align-items:center;gap:5pt;margin-top:4pt;font-size:6.5pt;color:#6b5341;white-space:nowrap}
+.pc .kbm{display:inline-flex;gap:1.5pt}.pc .kbm i{flex:none;width:9pt;height:4pt;border-radius:2pt;background:#e2d4b8;display:block}.pc .kbm i.on{background:#9c5a2f}
+.pc .ktg{background:#efe4cf;color:#4a3222;border-radius:2pt;padding:.5pt 3.5pt}
+.pc .knt{font:italic 7.3pt/1.3 Georgia,serif;margin:4pt 0 0;color:#3a281c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .kpw{border-top:.5pt solid #d5c19f;margin:5pt 11pt 0;padding-top:3pt}
+.pc .kpl{font:italic 500 7pt Georgia,serif;color:#9c5a2f;margin:0 0 1pt}
+.pc .kpr{display:flex;justify-content:space-between;align-items:center;gap:6pt;font-size:7.2pt;line-height:1.5}
+.pc .kpn{white-space:nowrap;min-width:0;flex:1}
+.pc .kpr .km{color:#6b5341;font-size:6.3pt;margin-left:3pt}
+.pc .klf{display:inline-flex;gap:1.3pt;flex:none}.pc .klf s{flex:none;width:3.2pt;height:6.5pt;border-radius:50%;background:#e2d4b8;display:block;text-decoration:none}.pc .klf s.on{background:#b08a2e}
+.pc .kft{position:absolute;right:11pt;bottom:4pt;font:700 10pt Georgia,"Bodoni Moda",serif;color:#6c1c1a}
+`;
+const FIT_JS=`function fitCards(root){root.querySelectorAll(".pc .kmd,.pc .kbr,.pc .kpn,.pc .krw").forEach(el=>{let s=parseFloat(getComputedStyle(el).fontSize),min=s*.62,i=0;while(el.scrollWidth>el.clientWidth+.5&&s>min&&i++<40){s-=.25;el.style.fontSize=s+"px";}});}`;
+eval(FIT_JS);
+function top3(c){return spi.filter(s=>!isCof(s)).filter(s=>printShelf==="any"||(printShelf==="v"?s.tier==="v":s.tier!=="t")).map(s=>({s,...score(c,s)})).sort((a,b)=>b.sc-a.sc).slice(0,3);}
+function cardNote(c){if(c.notes)return c.notes;const t=c.tags.slice(0,3).map(tn);return "Notes of "+(t.length>1?t.slice(0,-1).join(", ")+" and "+t[t.length-1]:t[0])+".";}
+function cardHTML(c){
+  const leaves=n=>[1,2,3,4,5].map(i=>`<s class="${i<=n?"on":""}"></s>`).join("");
+  return `<div class="pc"><div class="kst"></div><div class="kin">
+  <div class="ktp"><div class="ktl"><p class="kbr">${esc(c.brand)}</p><p class="kmd">${esc(c.model)}</p></div><p class="kwr">${esc(c.wrapper)} wrapper<br>${esc(c.origin)}</p></div>
+  <div class="krw">Body <span class="kbm">${[1,2,3,4,5].map(i=>`<i class="${i<=c.body?"on":""}"></i>`).join("")}</span> ${BODY[c.body]} ${c.tags.slice(0,4).map(t=>`<span class="ktg">${tn(t)}</span>`).join(" ")}</div>
+  <p class="knt">${esc(cardNote(c))}</p></div>
+  <div class="kpw"><p class="kpl">Pour with it</p>${top3(c).map(r=>`<div class="kpr"><div class="kpn">${esc(r.s.brand+" "+r.s.model)}<span class="km">${esc(r.s.cat)}, ${r.s.proof} proof</span></div><span class="klf">${leaves(rating(r.sc))}</span></div>`).join("")}</div>
+  <div class="kft">${esc(LOUNGE)}</div></div>`;
+}
+const ADJ_KEY="galisGuide.printAdj";
+let printAdj=(()=>{try{const a=JSON.parse(localStorage.getItem(ADJ_KEY)||"{}");return{dy:+a.dy||0,dx:+a.dx||0,rg:+a.rg||0};}catch(e){return{dy:0,dx:0,rg:0};}})();
+function saveAdj(){try{localStorage.setItem(ADJ_KEY,JSON.stringify(printAdj));}catch(e){}}
+function sheetsHTML(items,layout,test){
+  const st=`--dx:${printAdj.dx}in;--dy:${printAdj.dy}in;--rg:${printAdj.rg}in`;
+  if(test){let cells="";for(let r=1;r<=5;r++)for(let c=1;c<=2;c++)cells+=`<div class="pc test"><div class="kst"></div>Row ${r}, ${c===1?"left":"right"}<br><span style="font-size:7pt">The dashed box is where the brown bar prints.<br>The solid line should sit on the card's edge.</span></div>`;
+    return `<div class="sheet"><div class="kgrid" style="${st}">${cells}</div></div>`;}
+  let out="";for(let i=0;i<items.length;i+=10)out+=`<div class="sheet ${layout==="cut"?"cut":""}"><div class="kgrid" style="${st}">${items.slice(i,i+10).map(cardHTML).join("")}</div></div>`;
+  return out;
+}
+function frac(v,d){const n=Math.round(Math.abs(v)*d);if(!n)return "0";let a=n,b=d;const g=(x,y)=>y?g(y,x%y):x;const k=g(a,b);a/=k;b/=k;const w=Math.floor(a/b),r=a%b;return (w?w+(r?" ":""):"")+(r?`${r}/${b}`:"")+" in";}
+function adjText(){
+  const t=[];
+  if(printAdj.dy)t.push(`cards moved ${frac(printAdj.dy,32)} ${printAdj.dy>0?"down":"up"}`);
+  if(printAdj.rg)t.push(`rows ${frac(printAdj.rg,64)} ${printAdj.rg>0?"farther apart":"closer together"}`);
+  if(printAdj.dx)t.push(`cards moved ${frac(printAdj.dx,32)} ${printAdj.dx>0?"right":"left"}`);
+  return t.length?t.join(", "):"No adjustments";
+}
+let printShelf="any",PRINT_OUT=null,printSel=new Set(),printLayout="avery",printQ="",printFrom=null;
+function openPrint(ids){printSel=new Set(ids||[]);printQ="";printFrom=sel;view="print";editId=null;renderList();renderDetail();if(innerWidth<=820)$("#detail").scrollIntoView();}
+function renderPrint(){
+  const d=$("#detail");
+  const q=printQ.toLowerCase();
+  const list=cig.filter(c=>!q||(c.brand+" "+c.model).toLowerCase().includes(q));
+  const groups={};list.forEach(c=>(groups[c.brand]=groups[c.brand]||[]).push(c));
+  const n=printSel.size,sheets=Math.ceil(n/10);
+  const direct=PRINT_OUT&&PRINT_OUT.kind==="direct";
+  d.innerHTML=`<div class="form">
+   <h2>Print cigar cards</h2>
+   <p class="sub">Business-card size, 3.5 by 2 inches, 10 to a letter-size sheet. Each card lists the three best pours from your current whiskey list.</p>
+   <div class="actions"><button class="btn" data-q="added">Cigars I've added</button><button class="btn" data-q="all">All cigars</button><button class="btn" data-q="none">Clear</button></div>
+   <div class="fld" style="margin-top:14px"><label for="pQ">Find cigars</label><input type="text" id="pQ" value="${esc(printQ)}" placeholder="Brand or line" autocomplete="off"></div>
+   <div class="plist">${Object.keys(groups).sort((a,b)=>a.localeCompare(b)).map(b=>`<div class="pg"><p class="pgb">${esc(b)}</p>${groups[b].map(c=>`<label><input type="checkbox" data-id="${c.id}" ${printSel.has(c.id)?"checked":""}> ${esc(c.model)}</label>`).join("")}</div>`).join("")||`<p class="empty">No cigars match that search.</p>`}</div>
+   <fieldset class="fld"><legend>Paper</legend><div class="opts">
+    <label><input type="radio" name="pl" value="avery" ${printLayout==="avery"?"checked":""}>Avery 10-per-sheet cards (8371, 5371, 28371)</label>
+    <label><input type="radio" name="pl" value="cut" ${printLayout==="cut"?"checked":""}>Plain cardstock with cut lines</label></div></fieldset>
+   <fieldset class="fld"><legend>Suggest pours from</legend><div class="opts">
+    ${[["any","Any shelf"],["m","Value and mid-shelf"],["v","Value only"]].map(([k,l])=>`<label><input type="radio" name="ps" value="${k}" ${printShelf===k?"checked":""}>${l}</label>`).join("")}</div></fieldset>
+   <fieldset class="fld adj"><legend>Line-up for your printer</legend>
+    <p class="sub" style="margin:0 0 8px">Every printer feeds a little differently. Print a test sheet on plain paper, hold it over a sheet of cards up to a light, and nudge until the lines sit on the card edges.</p>
+    <div class="adjrow"><span>Move all cards</span><button class="btn" data-a="dy" data-v="-0.03125">Up</button><button class="btn" data-a="dy" data-v="0.03125">Down</button></div>
+    <div class="adjrow"><span>Space between rows</span><button class="btn" data-a="rg" data-v="-0.015625">Closer</button><button class="btn" data-a="rg" data-v="0.015625">Farther apart</button></div>
+    <div class="adjrow"><span>Move all cards sideways</span><button class="btn" data-a="dx" data-v="-0.03125">Left</button><button class="btn" data-a="dx" data-v="0.03125">Right</button></div>
+    <p class="adjnow"><b>${adjText()}.</b> ${printAdj.dy||printAdj.dx||printAdj.rg?`<button class="linkbtn" id="adjReset">Reset</button>`:""}</p>
+    <button class="btn" id="pTest">${direct?"Print test sheet":"Save test sheet"}</button>
+   </fieldset>
+   <p class="psum"><b>${n?plural(n,"card","cards")+" on "+plural(sheets,"sheet","sheets"):"No cigars selected"}</b>${n&&n%10?`, with ${10-n%10} blank spot${10-n%10===1?"":"s"}${sheets>1?" on the last sheet":""}`:""}.</p>
+   <p class="sub" style="margin:6px 0 0">${direct?"In the print dialog, open More settings: set Paper size to Letter, Margins to Default, and Scale to 100 (not Fit to printable area). Turn on Background graphics and turn off Headers and footers.":"This saves a print-ready page. Open it and the print dialog appears. Under More settings, set Paper size to Letter, Margins to Default, and Scale to 100 (not Fit to printable area). Turn on Background graphics and turn off Headers and footers."}</p>
+   <p class="err" id="pErr" role="alert" hidden></p>
+   <div class="actions" style="margin-top:16px"><button class="btn primary" id="pGo">${direct?"Print cards":"Save cards to print"}</button><button class="btn" id="pCancel">Cancel</button></div>
+  </div>`;
+  d.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const t=b.dataset.q;if(t==="none")printSel.clear();else(t==="all"?cig:custom.cigar).forEach(c=>printSel.add(c.id));renderPrint();});
+  const pq=$("#pQ");pq.oninput=()=>{printQ=pq.value;const pos=pq.selectionStart;renderPrint();const n2=$("#pQ");n2.focus();n2.setSelectionRange(pos,pos);};
+  d.querySelectorAll(".plist input").forEach(i=>i.onchange=()=>{i.checked?printSel.add(i.dataset.id):printSel.delete(i.dataset.id);const y=d.querySelector(".plist").scrollTop;renderPrint();d.querySelector(".plist").scrollTop=y;});
+  d.querySelectorAll('input[name=ps]').forEach(r=>r.onchange=()=>{printShelf=r.value;});
+  d.querySelectorAll('input[name=pl]').forEach(r=>r.onchange=()=>{printLayout=r.value;});
+  $("#pCancel").onclick=()=>{view="pair";if(printFrom&&byId[printFrom])sel=printFrom;renderList();renderDetail();};
+  d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a,lim=a==="rg"?0.125:0.25;printAdj[a]=Math.max(-lim,Math.min(lim,Math.round((printAdj[a]+ +b.dataset.v)*64)/64));saveAdj();const y=window.scrollY;renderPrint();window.scrollTo(0,y);});
+  const ar=$("#adjReset");if(ar)ar.onclick=()=>{printAdj={dy:0,dx:0,rg:0};saveAdj();renderPrint();};
+  $("#pTest").onclick=async()=>{const err=$("#pErr");err.hidden=true;try{await PRINT_OUT.go([],"avery",true);}catch(e){err.textContent=e&&e.code==="declined"?"Canceled. Nothing was saved.":"The test sheet didn't print. Try again.";err.hidden=false;}};
+  $("#pGo").onclick=async()=>{
+    const err=$("#pErr");err.hidden=true;
+    const items=cig.filter(c=>printSel.has(c.id));
+    if(!items.length){err.textContent="Select at least one cigar to print.";err.hidden=false;return;}
+    try{await PRINT_OUT.go(items,printLayout);}
+    catch(e){err.textContent=e&&e.code==="declined"?"Canceled. Nothing was saved.":"The cards didn't print. Try again.";err.hidden=false;}
+  };
+}
+function directPrinter(){
+  const st=document.createElement("style");st.textContent=`@media screen{#printRoot{display:none}}@media print{html,body{background:#fff!important;padding:0!important;margin:0!important}body>*:not(#printRoot){display:none!important}#printRoot{display:block}}`+CARD_CSS;
+  document.head.appendChild(st);
+  const root=document.createElement("div");root.id="printRoot";document.body.appendChild(root);
+  return{kind:"direct",go:async(items,layout,test)=>{
+    root.innerHTML=sheetsHTML(items,layout,test);
+    root.style.cssText="display:block;position:absolute;left:-10000px;top:0";fitCards(root);root.style.cssText="";
+    const done=()=>{window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);
+    setTimeout(()=>window.print(),50);
+  }};
+}
+function filePrinter(saveFile){
+  return{kind:"file",go:async(items,layout,test)=>{
+    const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cigar cards</title><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#8a8a8a}@media screen{.sheet{margin:20px auto;box-shadow:0 2px 10px rgba(0,0,0,.3)}}@media print{body{background:#fff}}${CARD_CSS}</style></head><body>${sheetsHTML(items,layout,test)}<script>${FIT_JS}window.addEventListener("load",function(){fitCards(document);setTimeout(function(){window.print();},400);});<\/script></body></html>`;
+    await saveFile(test?"card-alignment-test.html":`cigar-cards-${bkStamp()}.html`,html);
+    const e=$("#pErr");e.hidden=false;e.style.color="var(--muted)";e.textContent=test?"Saved the test sheet. Open it from your downloads and print it on plain paper.":`Saved ${plural(items.length,"card","cards")}. Open the file from your downloads to print.`;
+  }};
+}
+{const pb=$("#printBtn");if(pb)pb.onclick=()=>openPrint(byId[sel]&&byId[sel].kind==="cigar"?[sel]:[]);}
+const LSB="pairingHumidor.lastBackup",lsKey=c=>"pairingHumidor."+c;
+function lsRead(c){try{return JSON.parse(localStorage.getItem(lsKey(c))||"{}")||{};}catch(e){return{};}}
+function lsWrite(c,o){localStorage.setItem(lsKey(c),JSON.stringify(o));}
+const KIND_OF={cigars:"cigar",spirits:"spirit"};
+function emitLocal(c){applyDocs(KIND_OF[c],Object.entries(lsRead(c)));}
+function initLocal(canEdit){
+  let ok=true;try{localStorage.setItem("ph.t","1");localStorage.removeItem("ph.t");}catch(e){ok=false;}
+  if(!ok){const st=$("#dbStatus");st.hidden=false;st.textContent="This browser is blocking saved data, so added cigars and drinks won't be kept. Try Chrome, Edge, or Firefox.";return false;}
+  STORE={canEdit,
+    put:async(c,id,data)=>{const o=lsRead(c);o[id]=data;lsWrite(c,o);emitLocal(c);},
+    del:async(c,id)=>{const o=lsRead(c);delete o[id];lsWrite(c,o);emitLocal(c);},
+    putMany:async(c,arr)=>{if(!arr.length)return;const o=lsRead(c);arr.forEach(v=>{o[v.of||slug(v.brand,v.model)]=v;});lsWrite(c,o);emitLocal(c);},
+    getLast:()=>{try{return +localStorage.getItem(LSB)||0;}catch(e){return 0;}},
+    setLast:async t=>{localStorage.setItem(LSB,String(t));},
+    saveFile:async(name,str)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([str],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();}};
+  window.addEventListener("storage",e=>{for(const c of ["cigars","spirits"])if(e.key===lsKey(c))emitLocal(c);});
+  emitLocal("cigars");emitLocal("spirits");wireBackup();return true;
+}
+const HINT="Tap a pairing to flip the guide around and see what goes with that one.";
+renderList();renderDetail();
+initLocal(false);
+(function(){
+  const t=$("#title");let timer=null;
+  const start=()=>{clearTimeout(timer);timer=setTimeout(()=>{$("#xfer").hidden=false;$("#xMsg").textContent="";refreshBackupInfo();$("#xfer").scrollIntoView();},3000);};
+  const stop=()=>clearTimeout(timer);
+  t.addEventListener("pointerdown",start);["pointerup","pointerleave","pointercancel"].forEach(e=>t.addEventListener(e,stop));
+  t.addEventListener("contextmenu",e=>e.preventDefault());
+  $("#closeStaff").onclick=()=>{$("#xfer").hidden=true;};
+  let idle=null;
+  const reset=()=>{$("#xfer").hidden=true;$("#q").value="";filt="All";shelf="any";view="pair";if(mode!=="cigar")setMode("cigar");sel=DEFAULT_SEL;renderList();renderDetail();$("#list").scrollTop=0;window.scrollTo(0,0);};
+  const poke=()=>{clearTimeout(idle);idle=setTimeout(reset,120000);};
+  ["pointerdown","keydown","scroll"].forEach(e=>window.addEventListener(e,poke,{passive:true,capture:true}));poke();
+})();
+</script></body></html>
